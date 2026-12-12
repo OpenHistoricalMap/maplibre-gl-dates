@@ -70,6 +70,16 @@ describe('dateRangeFromISODate', () => {
     assert.equal(+dayPrecision.endDecimalYear.toFixed(5), 2013.28219);
   });
 
+  it('should end December at the start of the following year', () => {
+    const december = dateRangeFromISODate('2013-12');
+    assert.equal(december.startISODate, '2013-12-01');
+    assert.equal(december.endISODate, '2014-01-01');
+    assert.equal(december.endDecimalYear, 2014);
+
+    // The rollover must also work for years that Date.UTC maps into the 1900s.
+    assert.equal(dateRangeFromISODate('0099-12').endISODate, '0100-01-01');
+  });
+
   it('should support BCE dates', () => {
     assert.equal(+dateRangeFromISODate('0001-01-01').startDate, +new Date('0001-01-01'));
     assert.equal(+dateRangeFromISODate('0001-01-01').endDate, +new Date('0001-01-01'));

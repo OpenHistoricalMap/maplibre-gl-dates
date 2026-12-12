@@ -112,10 +112,11 @@ function dateRangeFromISODate(isoDate) {
  * @param day A one-based day.
  * @returns A date object.
  */
-function dateFromUTC(year, month, day) {
-  let date = new Date(Date.UTC(year, month, day));
-  // Date.UTC() treats a two-digit year as an offset from 1900.
-  date.setUTCFullYear(year);
+function dateFromUTC(year, month, day = 1) {
+  // Set the components together so month 12 rolls into the next year
+  // without Date.UTC interpreting years 0–99 as 1900–1999.
+  const date = new Date(0);
+  date.setUTCFullYear(year, month, day);
   return date;
 }
 
